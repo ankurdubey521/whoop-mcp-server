@@ -1,0 +1,13 @@
+node_modules
+dist
+packages/*/dist
+*.tsbuildinfo
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+.git
+deploy
+test
+docs

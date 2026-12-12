@@ -1,0 +1,13 @@
+# TLS for the server, with a certificate from Let's Encrypt (needs port 80 open to the world).
+{$DOMAIN} {
+	# MCP requests and sign-in forms are small; nothing legitimate is bigger.
+	request_body {
+		max_size 256KB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+	reverse_proxy whoop:3000
+}
